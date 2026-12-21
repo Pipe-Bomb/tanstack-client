@@ -75,6 +75,8 @@ import type {
   PlaylistTracksQuery,
   PlaylistVisibilityDto,
   PluginConfig,
+  PluginConfigButtonDto,
+  PluginConfigSearchDto,
   PluginConfigUpdateDto,
   PluginConfigs,
   PluginLibrary,
@@ -6096,6 +6098,386 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getUpdateUserConfigMutationOptions(options), queryClient);
+    }
+
+export type searchPluginConfigResponse200 = {
+  data: PluginConfig
+  status: 200
+}
+
+export type searchPluginConfigResponse403 = {
+  data: PipeBombError
+  status: 403
+}
+
+export type searchPluginConfigResponse404 = {
+  data: PipeBombError
+  status: 404
+}
+
+export type searchPluginConfigResponse5xx = {
+  data: PipeBombError
+  status: HTTPStatusCode5xx
+}
+
+export type searchPluginConfigResponseSuccess = (searchPluginConfigResponse200) & {
+  headers: Headers;
+};
+export type searchPluginConfigResponseError = (searchPluginConfigResponse403 | searchPluginConfigResponse404 | searchPluginConfigResponse5xx) & {
+  headers: Headers;
+};
+
+export type searchPluginConfigResponse = (searchPluginConfigResponseSuccess | searchPluginConfigResponseError)
+
+export const getSearchPluginConfigUrl = (pluginId: string,) => {
+
+
+
+
+  return `/plugin-config/plugin/${pluginId}/search`
+}
+
+export const searchPluginConfig = async (pluginId: string,
+    pluginConfigSearchDto: PluginConfigSearchDto, options?: RequestInit): Promise<searchPluginConfigResponse> => {
+
+  return customFetch<searchPluginConfigResponse>(getSearchPluginConfigUrl(pluginId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(pluginConfigSearchDto)
+  }
+);}
+
+
+
+
+export const getSearchPluginConfigMutationOptions = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof searchPluginConfig>>, TError,{pluginId: string;data: PluginConfigSearchDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof searchPluginConfig>>, TError,{pluginId: string;data: PluginConfigSearchDto}, TContext> => {
+
+const mutationKey = ['searchPluginConfig'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof searchPluginConfig>>, {pluginId: string;data: PluginConfigSearchDto}> = (props) => {
+          const {pluginId,data} = props ?? {};
+
+          return  searchPluginConfig(pluginId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SearchPluginConfigMutationResult = NonNullable<Awaited<ReturnType<typeof searchPluginConfig>>>
+    export type SearchPluginConfigMutationBody = PluginConfigSearchDto
+    export type SearchPluginConfigMutationError = PipeBombError
+
+    export const useSearchPluginConfig = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof searchPluginConfig>>, TError,{pluginId: string;data: PluginConfigSearchDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof searchPluginConfig>>,
+        TError,
+        {pluginId: string;data: PluginConfigSearchDto},
+        TContext
+      > => {
+      return useMutation(getSearchPluginConfigMutationOptions(options), queryClient);
+    }
+
+export type searchUserConfigResponse200 = {
+  data: PluginConfig
+  status: 200
+}
+
+export type searchUserConfigResponse403 = {
+  data: PipeBombError
+  status: 403
+}
+
+export type searchUserConfigResponse404 = {
+  data: PipeBombError
+  status: 404
+}
+
+export type searchUserConfigResponse5xx = {
+  data: PipeBombError
+  status: HTTPStatusCode5xx
+}
+
+export type searchUserConfigResponseSuccess = (searchUserConfigResponse200) & {
+  headers: Headers;
+};
+export type searchUserConfigResponseError = (searchUserConfigResponse403 | searchUserConfigResponse404 | searchUserConfigResponse5xx) & {
+  headers: Headers;
+};
+
+export type searchUserConfigResponse = (searchUserConfigResponseSuccess | searchUserConfigResponseError)
+
+export const getSearchUserConfigUrl = (pluginId: string,
+    configId: string,) => {
+
+
+
+
+  return `/plugin-config/user/${pluginId}/${configId}/search`
+}
+
+export const searchUserConfig = async (pluginId: string,
+    configId: string,
+    pluginConfigSearchDto: PluginConfigSearchDto, options?: RequestInit): Promise<searchUserConfigResponse> => {
+
+  return customFetch<searchUserConfigResponse>(getSearchUserConfigUrl(pluginId,configId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(pluginConfigSearchDto)
+  }
+);}
+
+
+
+
+export const getSearchUserConfigMutationOptions = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof searchUserConfig>>, TError,{pluginId: string;configId: string;data: PluginConfigSearchDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof searchUserConfig>>, TError,{pluginId: string;configId: string;data: PluginConfigSearchDto}, TContext> => {
+
+const mutationKey = ['searchUserConfig'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof searchUserConfig>>, {pluginId: string;configId: string;data: PluginConfigSearchDto}> = (props) => {
+          const {pluginId,configId,data} = props ?? {};
+
+          return  searchUserConfig(pluginId,configId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SearchUserConfigMutationResult = NonNullable<Awaited<ReturnType<typeof searchUserConfig>>>
+    export type SearchUserConfigMutationBody = PluginConfigSearchDto
+    export type SearchUserConfigMutationError = PipeBombError
+
+    export const useSearchUserConfig = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof searchUserConfig>>, TError,{pluginId: string;configId: string;data: PluginConfigSearchDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof searchUserConfig>>,
+        TError,
+        {pluginId: string;configId: string;data: PluginConfigSearchDto},
+        TContext
+      > => {
+      return useMutation(getSearchUserConfigMutationOptions(options), queryClient);
+    }
+
+export type activatePluginConfigButtonResponse200 = {
+  data: PluginConfig
+  status: 200
+}
+
+export type activatePluginConfigButtonResponse403 = {
+  data: PipeBombError
+  status: 403
+}
+
+export type activatePluginConfigButtonResponse404 = {
+  data: PipeBombError
+  status: 404
+}
+
+export type activatePluginConfigButtonResponse5xx = {
+  data: PipeBombError
+  status: HTTPStatusCode5xx
+}
+
+export type activatePluginConfigButtonResponseSuccess = (activatePluginConfigButtonResponse200) & {
+  headers: Headers;
+};
+export type activatePluginConfigButtonResponseError = (activatePluginConfigButtonResponse403 | activatePluginConfigButtonResponse404 | activatePluginConfigButtonResponse5xx) & {
+  headers: Headers;
+};
+
+export type activatePluginConfigButtonResponse = (activatePluginConfigButtonResponseSuccess | activatePluginConfigButtonResponseError)
+
+export const getActivatePluginConfigButtonUrl = (pluginId: string,) => {
+
+
+
+
+  return `/plugin-config/plugin/${pluginId}/button`
+}
+
+export const activatePluginConfigButton = async (pluginId: string,
+    pluginConfigButtonDto: PluginConfigButtonDto, options?: RequestInit): Promise<activatePluginConfigButtonResponse> => {
+
+  return customFetch<activatePluginConfigButtonResponse>(getActivatePluginConfigButtonUrl(pluginId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(pluginConfigButtonDto)
+  }
+);}
+
+
+
+
+export const getActivatePluginConfigButtonMutationOptions = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePluginConfigButton>>, TError,{pluginId: string;data: PluginConfigButtonDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof activatePluginConfigButton>>, TError,{pluginId: string;data: PluginConfigButtonDto}, TContext> => {
+
+const mutationKey = ['activatePluginConfigButton'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof activatePluginConfigButton>>, {pluginId: string;data: PluginConfigButtonDto}> = (props) => {
+          const {pluginId,data} = props ?? {};
+
+          return  activatePluginConfigButton(pluginId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ActivatePluginConfigButtonMutationResult = NonNullable<Awaited<ReturnType<typeof activatePluginConfigButton>>>
+    export type ActivatePluginConfigButtonMutationBody = PluginConfigButtonDto
+    export type ActivatePluginConfigButtonMutationError = PipeBombError
+
+    export const useActivatePluginConfigButton = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePluginConfigButton>>, TError,{pluginId: string;data: PluginConfigButtonDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof activatePluginConfigButton>>,
+        TError,
+        {pluginId: string;data: PluginConfigButtonDto},
+        TContext
+      > => {
+      return useMutation(getActivatePluginConfigButtonMutationOptions(options), queryClient);
+    }
+
+export type activateUserConfigButtonResponse200 = {
+  data: PluginConfig
+  status: 200
+}
+
+export type activateUserConfigButtonResponse403 = {
+  data: PipeBombError
+  status: 403
+}
+
+export type activateUserConfigButtonResponse404 = {
+  data: PipeBombError
+  status: 404
+}
+
+export type activateUserConfigButtonResponse5xx = {
+  data: PipeBombError
+  status: HTTPStatusCode5xx
+}
+
+export type activateUserConfigButtonResponseSuccess = (activateUserConfigButtonResponse200) & {
+  headers: Headers;
+};
+export type activateUserConfigButtonResponseError = (activateUserConfigButtonResponse403 | activateUserConfigButtonResponse404 | activateUserConfigButtonResponse5xx) & {
+  headers: Headers;
+};
+
+export type activateUserConfigButtonResponse = (activateUserConfigButtonResponseSuccess | activateUserConfigButtonResponseError)
+
+export const getActivateUserConfigButtonUrl = (pluginId: string,
+    configId: string,) => {
+
+
+
+
+  return `/plugin-config/user/${pluginId}/${configId}/button`
+}
+
+export const activateUserConfigButton = async (pluginId: string,
+    configId: string,
+    pluginConfigButtonDto: PluginConfigButtonDto, options?: RequestInit): Promise<activateUserConfigButtonResponse> => {
+
+  return customFetch<activateUserConfigButtonResponse>(getActivateUserConfigButtonUrl(pluginId,configId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(pluginConfigButtonDto)
+  }
+);}
+
+
+
+
+export const getActivateUserConfigButtonMutationOptions = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activateUserConfigButton>>, TError,{pluginId: string;configId: string;data: PluginConfigButtonDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof activateUserConfigButton>>, TError,{pluginId: string;configId: string;data: PluginConfigButtonDto}, TContext> => {
+
+const mutationKey = ['activateUserConfigButton'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof activateUserConfigButton>>, {pluginId: string;configId: string;data: PluginConfigButtonDto}> = (props) => {
+          const {pluginId,configId,data} = props ?? {};
+
+          return  activateUserConfigButton(pluginId,configId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ActivateUserConfigButtonMutationResult = NonNullable<Awaited<ReturnType<typeof activateUserConfigButton>>>
+    export type ActivateUserConfigButtonMutationBody = PluginConfigButtonDto
+    export type ActivateUserConfigButtonMutationError = PipeBombError
+
+    export const useActivateUserConfigButton = <TError = PipeBombError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activateUserConfigButton>>, TError,{pluginId: string;configId: string;data: PluginConfigButtonDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof activateUserConfigButton>>,
+        TError,
+        {pluginId: string;configId: string;data: PluginConfigButtonDto},
+        TContext
+      > => {
+      return useMutation(getActivateUserConfigButtonMutationOptions(options), queryClient);
     }
 
 export type getAllEphemeralSourcesResponse200 = {

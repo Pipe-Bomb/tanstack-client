@@ -11,5 +11,5 @@ export interface TextConfigNode {
   id: string;
   name: string;
   value: string;
-  placeholder?: string | null;
+  placeholder: string | null;
 }

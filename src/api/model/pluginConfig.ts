@@ -4,11 +4,16 @@
  * Pipe Bomb API
  * OpenAPI spec version: 0.2.0
  */
+import type { ButtonConfigNode } from './buttonConfigNode';
+import type { CheckboxConfigNode } from './checkboxConfigNode';
 import type { HeadingConfigNode } from './headingConfigNode';
+import type { MarkdownConfigNode } from './markdownConfigNode';
+import type { OrderableConfigNode } from './orderableConfigNode';
 import type { ParagraphConfigNode } from './paragraphConfigNode';
+import type { SearchConfigNode } from './searchConfigNode';
 import type { SectionConfigNode } from './sectionConfigNode';
 import type { TextConfigNode } from './textConfigNode';
 
 export interface PluginConfig {
-  node: TextConfigNode | HeadingConfigNode | SectionConfigNode | ParagraphConfigNode;
+  node: TextConfigNode | HeadingConfigNode | CheckboxConfigNode | ParagraphConfigNode | MarkdownConfigNode | ButtonConfigNode | SectionConfigNode | OrderableConfigNode | SearchConfigNode;
 }
